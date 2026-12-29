@@ -54,3 +54,90 @@ blockquote
     margin-top 3%
     box-shadow:0 0 10px #333
     border-radius: 1%
+
+// About page only: restrained editorial layout, no site-wide restyle
+#post-about
+    .article-entry
+        max-width 42rem
+        margin-left auto
+        margin-right auto
+        line-height 1.8
+    .article-entry h2
+        margin 2.6rem 0 1rem
+        padding-top 1.4rem
+        border-top 1px solid rgba(0,0,0,.12)
+        font-size 1.15rem
+        font-weight 600
+        letter-spacing .04em
+    .article-entry h2 a.headerlink
+        display none
+    .article-entry p
+        margin 0.85rem 0
+    .article-entry ul,
+    .article-entry ol
+        padding-left 1.2rem
+    .article-entry li
+        margin 0.55rem 0
+    .article-entry img
+        box-shadow none
+        border-radius 0
+        margin-top 0
+    .about-hero
+        margin 1.8rem 0 2.4rem
+        padding 0 0 2rem
+        border-bottom 1px solid rgba(0,0,0,.12)
+        text-align center
+    .about-hero img
+        display block
+        width 12.25rem
+        height auto
+        margin 0 auto 1.35rem
+        box-shadow none
+        border-radius 0
+    .about-hero .caption
+        display none
+    .about-hero figcaption
+        margin 0
+    .about-hero p
+        margin 0.22rem 0
+        line-height 1.55
+    .about-name
+        font-size 1.85rem
+        font-weight 650
+        letter-spacing .03em
+        color inherit
+    .about-name span
+        display block
+        margin-top 0.28rem
+        font-size 0.98rem
+        font-weight 400
+        letter-spacing .02em
+        opacity .68
+    .about-role
+        margin-top 1rem !important
+        font-size 1.02rem
+    .about-affil
+        font-size 0.95rem
+        opacity .76
+    .about-fields
+        margin-top 1.05rem !important
+        font-size 0.95rem
+        letter-spacing .015em
+
+@media(max-width: 768px)
+    #post-about
+        .article-entry
+            max-width none
+            margin 0
+        .article-entry h2
+            margin-top 2.1rem
+            font-size 1.08rem
+        .about-hero img
+            width 10.2rem
+        .about-name
+            font-size 1.55rem
+
+body.darkmode
+    #post-about .article-entry h2,
+    #post-about .about-hero
+        border-color rgba(255,255,255,.18)
