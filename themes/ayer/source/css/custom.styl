@@ -55,74 +55,164 @@ blockquote
     box-shadow:0 0 10px #333
     border-radius: 1%
 
-// About page only: restrained editorial layout, no site-wide restyle
+// About page only. Ayer sets html { font-size: 10px }, so sizes are in px.
 #post-about
     .article-entry
-        max-width 42rem
-        margin-left auto
-        margin-right auto
-        line-height 1.8
+        max-width none
+        margin 0
+        line-height 1.65
+        font-variant-numeric tabular-nums
     .article-entry h2
-        margin 2.6rem 0 1rem
-        padding-top 1.4rem
-        border-top 1px solid rgba(0,0,0,.12)
-        font-size 1.15rem
-        font-weight 600
-        letter-spacing .04em
+        margin 0 0 18px
+        padding 0 0 10px
+        border-bottom 1px solid rgba(0,0,0,.16)
+        font-size 17px
+        font-weight 650
+        letter-spacing .08em
+        line-height 1.3
     .article-entry h2 a.headerlink
         display none
     .article-entry p
-        margin 0.85rem 0
-    .article-entry ul,
-    .article-entry ol
-        padding-left 1.2rem
-    .article-entry li
-        margin 0.55rem 0
+        margin 0
     .article-entry img
         box-shadow none
         border-radius 0
-        margin-top 0
+        margin 0
+    .article-entry blockquote
+        width auto
+        margin 0 0 28px
+        padding 0 0 0 14px
+        border-left 1px solid rgba(0,0,0,.22)
+        color inherit
+        opacity .78
+        font-size 16px
+        line-height 1.6
     .about-hero
-        margin 1.8rem 0 2.4rem
-        padding 0 0 2rem
-        border-bottom 1px solid rgba(0,0,0,.12)
-        text-align center
+        display grid
+        grid-template-columns 228px minmax(0, 1fr)
+        gap 36px 40px
+        align-items start
+        margin 0 0 42px
+        padding 0 0 36px
+        border-bottom 1px solid rgba(0,0,0,.16)
     .about-hero img
         display block
-        width 12.25rem
+        width 100%
         height auto
-        margin 0 auto 1.35rem
+        margin 0
         box-shadow none
         border-radius 0
     .about-hero .caption
         display none
-    .about-hero figcaption
+    .about-hero-copy
+        display flex
+        flex-direction column
+        min-height 338px
+        padding-top 2px
+    .article-entry .about-name
         margin 0
-    .about-hero p
-        margin 0.22rem 0
-        line-height 1.55
-    .about-name
-        font-size 1.85rem
+        font-size 46px
         font-weight 650
-        letter-spacing .03em
+        letter-spacing .01em
+        line-height 1.05
         color inherit
     .about-name span
         display block
-        margin-top 0.28rem
-        font-size 0.98rem
+        margin-top 10px
+        font-size 18px
         font-weight 400
         letter-spacing .02em
-        opacity .68
-    .about-role
-        margin-top 1rem !important
-        font-size 1.02rem
-    .about-affil
-        font-size 0.95rem
-        opacity .76
-    .about-fields
-        margin-top 1.05rem !important
-        font-size 0.95rem
-        letter-spacing .015em
+        color #9a9a9a
+    .article-entry .about-role
+        margin 28px 0 0
+        font-size 16px
+        font-weight 600
+        line-height 1.45
+    .article-entry .about-role-en
+        margin 4px 0 0
+        font-size 14.5px
+        line-height 1.45
+        opacity .7
+    .article-entry .about-affil
+        margin 5px 0 0
+        font-size 14.5px
+        line-height 1.5
+        opacity .7
+    .article-entry .about-fields
+        margin 28px 0 0
+        font-size 15.5px
+        font-weight 600
+        line-height 1.45
+    .article-entry .about-fields-en
+        margin 4px 0 0
+        font-size 14px
+        line-height 1.45
+        opacity .66
+    .article-entry .about-links
+        margin auto 0 2px
+        font-size 14.5px
+        line-height 1.5
+    .about-links span
+        margin 0 8px
+        opacity .4
+    .about-section
+        margin 0 0 36px
+    .article-entry .about-note
+        margin -6px 0 16px
+        font-size 13px
+        opacity .55
+    .about-grid
+        display block
+    .about-row
+        display grid
+        grid-template-columns 118px minmax(0, 1fr)
+        gap 6px 28px
+        padding 12px 0
+    .about-k
+        font-size 13.5px
+        line-height 1.5
+        opacity .58
+        font-variant-numeric tabular-nums
+    .about-year
+        display block
+    .about-idx
+        display block
+        margin-top 2px
+        opacity .85
+    .about-v
+        min-width 0
+        font-size 15px
+        line-height 1.6
+    .about-v p + p
+        margin-top 3px
+    .about-v-title
+        font-weight 650
+    .about-pub
+        padding 16px 0
+    .article-entry .about-pub-title
+        margin 0
+        font-size 16.5px
+        font-weight 650
+        line-height 1.38
+    .article-entry .about-pub-authors
+        margin 6px 0 0
+        font-size 14px
+        line-height 1.55
+        opacity .78
+    .article-entry .about-pub-venue
+        margin 4px 0 0
+        font-size 13.5px
+        line-height 1.55
+        opacity .88
+    .about-doi
+        color #8a8a8a
+        overflow-wrap anywhere
+    .about-doi:hover
+        color inherit
+    .about-contact .about-row
+        padding 7px 0
+    .about-contact .about-k
+        opacity .52
 
 @media(max-width: 768px)
     #post-about
@@ -130,14 +220,45 @@ blockquote
             max-width none
             margin 0
         .article-entry h2
-            margin-top 2.1rem
-            font-size 1.08rem
+            font-size 16px
+        .article-entry blockquote
+            font-size 15px
+            margin-bottom 22px
+        .about-hero
+            grid-template-columns 1fr
+            gap 18px
+            margin-bottom 32px
+            padding-bottom 26px
         .about-hero img
-            width 10.2rem
+            width 168px
+        .about-hero-copy
+            min-height 0
         .about-name
-            font-size 1.55rem
+            font-size 34px
+        .about-name span
+            font-size 16px
+        .article-entry .about-role
+            margin-top 16px
+        .article-entry .about-fields
+            margin-top 16px
+        .article-entry .about-links
+            margin 18px 0 0
+        .about-row
+            grid-template-columns 86px minmax(0, 1fr)
+            gap 4px 14px
+            padding 10px 0
+        .about-k
+            font-size 12.5px
+        .about-v
+            font-size 14.5px
+        .about-pub-title
+            font-size 15.5px
 
 body.darkmode
     #post-about .article-entry h2,
-    #post-about .about-hero
-        border-color rgba(255,255,255,.18)
+    #post-about .about-hero,
+    #post-about .article-entry blockquote
+        border-color rgba(255,255,255,.2)
+    #post-about .about-name span,
+    #post-about .about-doi
+        color #b5b5b5
