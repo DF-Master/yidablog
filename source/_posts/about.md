@@ -1,6 +1,7 @@
 ---
 title: About Me
-date: 2024-09-10
+date: 2026-12-29
+permalink: /2024/09/10/about/
 tags:
   - about
 id: about
@@ -28,7 +29,7 @@ top: true
 </section>
 
 <section class="about-section">
-  <h2>履历</h2>
+  <h2>履历<span>Experience &amp; Education</span></h2>
   <div class="about-grid">
     <div class="about-row">
       <div class="about-k">2026.07–</div>
@@ -58,7 +59,7 @@ top: true
 </section>
 
 <section class="about-section">
-  <h2>研究</h2>
+  <h2>研究<span>Research</span></h2>
   <div class="about-grid">
     <div class="about-row">
       <div class="about-k">概览</div>
@@ -96,7 +97,7 @@ top: true
 </section>
 
 <section class="about-section">
-  <h2>论文与预印本</h2>
+  <h2>论文与预印本<span>Publications</span></h2>
   <p class="about-note">‡ 共同第一作者 · * 共同通讯作者</p>
   <div class="about-grid">
     <div class="about-row about-pub">
@@ -143,7 +144,7 @@ top: true
 </section>
 
 <section class="about-section">
-  <h2>报告</h2>
+  <h2>报告<span>Talks</span></h2>
   <div class="about-grid">
     <div class="about-row">
       <div class="about-k">2026.10</div>
@@ -172,7 +173,7 @@ top: true
 </section>
 
 <section class="about-section">
-  <h2>专利</h2>
+  <h2>专利<span>Patents</span></h2>
   <div class="about-grid">
     <div class="about-row">
       <div class="about-k">2025.09</div>
@@ -197,7 +198,7 @@ top: true
 </section>
 
 <section class="about-section">
-  <h2>荣誉</h2>
+  <h2>荣誉<span>Honors</span></h2>
   <div class="about-grid">
     <div class="about-row">
       <div class="about-k">2026</div>
@@ -216,7 +217,7 @@ top: true
       <div class="about-k">2024</div>
       <div class="about-v">
         <p>国家奖学金</p>
-        <p>国家自然科学基金青年学生基础研究项目（博士研究生）224B2401</p>
+        <p>国家自然科学基金青年学生基础研究项目<span class="about-honor-tail">（博士研究生）224B2401</span></p>
         <p>第八届全国生物物理化学大会青年报告最佳报告奖</p>
       </div>
     </div>
@@ -249,7 +250,7 @@ top: true
 </section>
 
 <section class="about-section">
-  <h2>联系</h2>
+  <h2>联系<span>Contact</span></h2>
   <div class="about-grid about-contact">
     <div class="about-row">
       <div class="about-k">Email</div>
@@ -269,11 +270,11 @@ top: true
     </div>
     <div class="about-row">
       <div class="about-k">微信</div>
-      <div class="about-v"><a href="/img/about/wechat.png">jiang_yida</a></div>
+      <div class="about-v"><a href="/img/about/wechat.png">jiang_yida</a><span class="about-qr">（二维码）</span></div>
     </div>
     <div class="about-row">
       <div class="about-k">QQ</div>
-      <div class="about-v"><a href="/img/about/qq.png">476540183</a></div>
+      <div class="about-v"><a href="/img/about/qq.png">476540183</a><span class="about-qr">（二维码）</span></div>
     </div>
     <div class="about-row">
       <div class="about-k">地址</div>
