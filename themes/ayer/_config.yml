@@ -42,7 +42,7 @@ broadcast:
 
 # 文章配置
 # 文章太长，截断按钮文字(在需要截断的行增加此标记：<!--more-->)
-excerpt_link: 继续阅读
+excerpt_link: More...
 # 如果你嫌每篇文章手动加more标记比较麻烦，又不想在首页全文显示，可以把excerpt_all设置成true，这样首页只会显示文章归档
 excerpt_all: false
 
@@ -100,7 +100,7 @@ rss: /atom.xml
 
 
 # 是否启用黑夜模式开关
-darkmode: true
+darkmode: false
 
 # 动态背景效果: 0-关闭，1-动态线条(跟随鼠标)
 canvas_bg: 0
