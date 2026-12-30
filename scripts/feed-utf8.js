@@ -1,8 +1,5 @@
 'use strict';
 
-const fs = require('fs');
-const path = require('path');
-
 function withCharset(value) {
   const type = String(value || '');
   if (!type || /charset=/i.test(type)) return type;
@@ -12,16 +9,28 @@ function withCharset(value) {
   return type;
 }
 
-function polishGeneratedFiles() {
-  const searchPath = path.join(hexo.public_dir, 'search.xml');
-  if (fs.existsSync(searchPath)) {
-    let xml = fs.readFileSync(searchPath, 'utf8');
-    xml = xml.replace(/<url>\/\/(\d{4}\/)/g, '<url>/$1');
-    xml = xml.replace(/href="\/\/(\d{4}\/)/g, 'href="/$1');
-    fs.writeFileSync(searchPath, xml);
-    hexo.route.set('search.xml', xml);
-  }
+function fixSearchXml(xml) {
+  return String(xml || '')
+    .replace(/<url>\/\/+/g, '<url>/')
+    .replace(/href="\/\/+/g, 'href="/');
 }
+
+function readRoute(route) {
+  return new Promise((resolve, reject) => {
+    const chunks = [];
+    route.on('data', chunk => chunks.push(Buffer.from(chunk)));
+    route.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
+    route.on('error', reject);
+  });
+}
+
+// after_generate runs before public files are written, so fix the route itself.
+hexo.extend.filter.register('after_generate', function () {
+  if (!hexo.route.list().includes('search.xml')) return;
+  return readRoute(hexo.route.get('search.xml')).then(xml => {
+    hexo.route.set('search.xml', fixSearchXml(xml));
+  });
+});
 
 hexo.extend.filter.register('server_middleware', function (app) {
   app.use(function (req, res, next) {
@@ -35,6 +44,3 @@ hexo.extend.filter.register('server_middleware', function (app) {
     next();
   });
 }, 1);
-
-hexo.on('generateAfter', polishGeneratedFiles);
-hexo.extend.filter.register('after_generate', polishGeneratedFiles);
