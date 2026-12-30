@@ -26,35 +26,37 @@
       <% } %>
       <meta
         name="viewport"
-        content="width=device-width, initial-scale=1, maximum-scale=1"
+        content="width=device-width, initial-scale=1"
       />
       <title><% if (title){ %><%= title %> | <% } %> <%= config.title %></title>
       <% if (theme.favicon){ %>
       <link rel="shortcut icon" href="<%- theme.favicon %>" />
-      <% } %> <%- css('dist/main') %>
-      <link
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/Shen-Yu/cdn/css/remixicon.min.css"
-      />
+      <% } %>
+      <% if (theme.rss){ %>
+      <link rel="alternate" type="application/atom+xml" title="<%= config.title %>" href="<%- url_for(theme.rss) %>" />
+      <% } %>
+      <%- css('dist/main') %>
       <%- css('css/custom') %> <% if (theme.progressBar){ %>
       <script src="https://cdn.jsdelivr.net/npm/pace-js@1.0.2/pace.min.js"></script>
       <% } %> <%- partial('google-analytics') %> <%- partial('baidu-analytics')
       %>
+      <% if (theme.lock && theme.lock.enable){ %>
       <link
         rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/@sweetalert2/theme-bulma@5.0.1/bulma.min.css"
       />
       <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.0.19/dist/sweetalert2.min.js"></script>
-
-      <!-- mermaid -->
-      <% if (theme.mermaid.enable) { %>
-      <script src="<%= theme.mermaid.cdn %>"></script>
-      <% } %>
       <style>
         .swal2-styled.swal2-confirm {
           font-size: 1.6rem;
         }
       </style>
+      <% } %>
+      <!-- mermaid -->
+      <% var pageSource = (page.raw || '') + (page.content || ''); %>
+      <% if (theme.mermaid.enable && /mermaid/i.test(pageSource)) { %>
+      <script src="<%= theme.mermaid.cdn %>"></script>
+      <% } %>
     </head>
   </html>
 </html>

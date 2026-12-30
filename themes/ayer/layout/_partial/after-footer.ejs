@@ -22,10 +22,11 @@
 />
 <script src="https://cdn.jsdelivr.net/npm/justifiedGallery@3.7.0/dist/js/jquery.justifiedGallery.min.js"></script>
 <%- js('dist/main') %>
+<%- js('/js/site') %>
 <!-- ImageViewer -->
 <% if (theme.image_viewer){ %> <%- partial('viewer') %> <% } %>
 <!-- MathJax -->
-<% if (theme.mathjax){ %> <%- partial('mathjax') %>
+<% if (theme.mathjax && page.mathjax){ %> <%- partial('mathjax') %>
 <script>
   var ayerConfig = {
     mathjax: true,
@@ -34,9 +35,9 @@
 <% } %>
 <!-- Katex -->
 <% if (theme.katex.enable){ %> <%- partial('katex') %> <% } %>
-<!-- busuanzi  -->
+<!-- site stats  -->
 <% if (theme.busuanzi && theme.busuanzi.enable){ %> <%-
-js('/js/busuanzi-2.3.pure.min') %> <% } %>
+js('/js/site-stats') %> <% } %>
 <!-- ClickLove -->
 <% if (theme.click_effect===1){ %> <%- js('/js/clickLove') %> <% } %>
 <!-- ClickBoom1 -->
@@ -50,8 +51,11 @@ js('/js/busuanzi-2.3.pure.min') %> <% } %>
 partial('post/clipboard') %> <% } %>
 <!-- CanvasBackground -->
 <% if (theme.canvas_bg == 1) { %> <%- js('/js/dz') %> <% } %>
+<% var pageSource = (page.raw || '') + (page.content || ''); %>
+<% if (theme.mermaid.enable && /mermaid/i.test(pageSource)) { %>
 <script>
   if (window.mermaid) {
     mermaid.initialize({ theme: "<%= theme.mermaid.theme %>" });
   }
 </script>
+<% } %>

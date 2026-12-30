@@ -145,7 +145,7 @@ live2d:
     width: 150
     height: 300
   mobile:
-    show: true
+    show: false
     scale: 1
     hHeadPos: 0.5
     vHeadPos: 0.618
