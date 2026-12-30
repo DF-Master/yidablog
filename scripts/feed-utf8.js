@@ -13,19 +13,6 @@ function withCharset(value) {
 }
 
 function polishGeneratedFiles() {
-  const atomPath = path.join(hexo.public_dir, 'atom.xml');
-  if (fs.existsSync(atomPath)) {
-    let xml = fs.readFileSync(atomPath, 'utf8');
-    if (!xml.includes('xml-stylesheet')) {
-      xml = xml.replace(
-        /<\?xml[^?]*\?>/,
-        match => match + '\n<?xml-stylesheet type="text/xsl" href="/atom.xsl"?>'
-      );
-      fs.writeFileSync(atomPath, xml);
-    }
-    hexo.route.set('atom.xml', xml);
-  }
-
   const searchPath = path.join(hexo.public_dir, 'search.xml');
   if (fs.existsSync(searchPath)) {
     let xml = fs.readFileSync(searchPath, 'utf8');

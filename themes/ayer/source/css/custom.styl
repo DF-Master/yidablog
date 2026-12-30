@@ -481,34 +481,18 @@ body.darkmode
     body.darkmode #post-about .about-contact .about-row:nth-child(n+2)
         border-top-color rgba(236, 230, 222, .08)
 
-// Small fixes only. Keep the original Ayer look.
-.skip-link
-    position absolute
-    left 12px
-    top -40px
-    z-index 100000
-    padding 8px 12px
-    background #403e3e
-    color #fff
-    text-decoration none
-.skip-link:focus
-    top 12px
-    color #fff
-
-// Homepage About card keeps the original dashed excerpt and dark More button.
-// The About page rules also match this card, so only the homepage card is tightened
-// to remove the empty gap under the one-line quote.
+// Homepage About card uses the existing About intro and the same dashed
+// excerpt and dark More button as the other homepage cards.
 .articles #post-about .article-entry
-    margin 1rem 0 0
-    padding 0 2rem 1.2rem
     overflow hidden
-.articles #post-about .article-entry blockquote
-    margin 0.6rem 0 0.8rem
-    padding 0 1.5rem
+.articles #post-about .about-hero
+    margin-bottom 1.2rem
+    padding-bottom 0
+    border-bottom 0
 .articles #post-about .article-entry .article-more-link
     float right
-    margin 0
     clear both
+    margin-top 0.4rem
 
 .article-entry table
     max-width 100%
@@ -523,7 +507,3 @@ body.darkmode
         width 100%
         overflow-x auto
         -webkit-overflow-scrolling touch
-    .outer, .wrap
-        padding-top 52px
-    .page-type-title
-        padding-top 0
