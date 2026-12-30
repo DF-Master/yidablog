@@ -44,32 +44,19 @@
   });
 
   var darkBtn = document.getElementById("todark");
-  function applyDark(on) {
-    document.body.classList.toggle("darkmode", on);
+  function syncDarkButton() {
     if (!darkBtn) return;
-    var icon = darkBtn.querySelector("i");
-    if (!icon) return;
-    icon.classList.toggle("ri-sun-line", on);
-    icon.classList.toggle("ri-moon-line", !on);
+    var on = document.body.classList.contains("darkmode");
     darkBtn.setAttribute("aria-pressed", on ? "true" : "false");
     darkBtn.setAttribute("aria-label", on ? "切换到亮色模式" : "切换到暗色模式");
-  }
-
-  var stored = null;
-  try { stored = localStorage.getItem("darkmode"); } catch (e) {}
-  if (stored === "1" || stored === "0") {
-    applyDark(stored === "1");
-  } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
-    applyDark(true);
   }
 
   if (darkBtn) {
     darkBtn.setAttribute("role", "button");
     darkBtn.setAttribute("tabindex", "0");
+    syncDarkButton();
     darkBtn.addEventListener("click", function () {
-      var on = document.body.classList.contains("darkmode");
-      try { localStorage.setItem("darkmode", on ? "1" : "0"); } catch (e) {}
-      applyDark(on);
+      window.setTimeout(syncDarkButton, 0);
     });
     darkBtn.addEventListener("keydown", function (event) {
       if (event.key === "Enter" || event.key === " ") {
