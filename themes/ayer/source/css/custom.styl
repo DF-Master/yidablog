@@ -480,3 +480,30 @@ body.darkmode
 @media(max-width: 768px)
     body.darkmode #post-about .about-contact .about-row:nth-child(n+2)
         border-top-color rgba(236, 230, 222, .08)
+
+// Homepage About card uses the existing About intro and the same dashed
+// excerpt and dark More button as the other homepage cards.
+.articles #post-about .article-entry
+    overflow hidden
+.articles #post-about .about-hero
+    margin-bottom 1.2rem
+    padding-bottom 0
+    border-bottom 0
+.articles #post-about .article-entry .article-more-link
+    float right
+    clear both
+    margin-top 0.4rem
+
+.article-entry table
+    max-width 100%
+.article-entry pre,
+.article-entry .highlight
+    max-width 100%
+    overflow-x auto
+
+@media(max-width: 768px)
+    .article-entry table
+        display block
+        width 100%
+        overflow-x auto
+        -webkit-overflow-scrolling touch

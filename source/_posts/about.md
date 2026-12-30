@@ -13,8 +13,6 @@ top: true
 
 > 你就是你自己的神！
 
-<!--more-->
-
 <section class="about-hero">
   <img src="/img/about/portrait.jpg" alt="江意达 Yida Jiang" width="728" height="1080">
   <div class="about-hero-copy">
@@ -27,6 +25,8 @@ top: true
     <p class="about-links"><a href="/2022/01/01/cv/">个人简介</a><span>·</span><a href="/2023/08/10/activity/">活动与兴趣</a><span>·</span><a href="https://github.com/DF-Master/DF-Master/blob/main/CV.md">GitHub CV</a></p>
   </div>
 </section>
+
+<!--more-->
 
 <section class="about-section">
   <h2>履历<span>Experience &amp; Education</span></h2>
